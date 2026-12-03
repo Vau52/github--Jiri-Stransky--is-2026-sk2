@@ -95,6 +95,52 @@ while(again.ToLower() == "a" )
     Console.WriteLine("==============================================");
     Console.WriteLine();
 
+// Nová část - převod maxima do binární (dvojkové) soustavy
+
+// Ošetření speciálních případů (nula a záporná čísla)
+if(max == 0)
+    {
+        Console.Write($"Binární zápis maxima ({max}):");
+    }
+    else if(max <0)
+    {
+       Console.Write("Maximum je záporné číslo - nebudeme převádět."); 
+    }
+    else
+    {
+        // Pracovní proměnná, abychom se hodnotu původního maxima neřepsali
+         int tempMax = max;
+
+
+        //pole pro uložení zbytků po celočíselném dělení (datový typ int ma maximalně 32 bitů, velikost tedy vždy stačí)
+        int[] remainders = new int[32];
+        int count = 0; // Počítadlo, kolik bitů (zbytků jsme získali)
+
+        // Hlavní cyklus pro převod do binární soustavy
+        while(tempMax > 0)
+        {
+            // Zbytek po dělení základem soustavy (v případě binární soustavy je to dvojka)
+            remainders[count] = tempMax % 2;
+
+            // Celočíselné dělení 2(proto, abychoms se posunuli na další řád)
+            tempMax = tempMax / 2;
+
+            // Zvýšení počtu nalezených zbytků
+            count++;
+        }
+
+        // Výpis zbytků, ale v opačném pořadí (od posledního k prvnímu)
+        Console.Write($"Binární zápis maxima ({max}):");
+        for(int i = count-1; i >= 0; i--)
+        {
+             Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
+    }
+
+
+
+
     // Konec jádra konkrétního algoritmu
 
     // Dotaz směrem k uživateli na opakování
